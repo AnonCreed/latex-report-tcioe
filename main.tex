@@ -1,0 +1,29 @@
+\documentclass[12pt,a4paper]{article}
+% Styles
+\input{styles}
+
+% Document Starting
+% ---------------------------------------------------------------
+\begin{document}
+
+% --- Frontmatter ---
+\hypersetup{pageanchor=false}
+\pagenumbering{roman}
+\input{frontmatter/cover}
+\setcounter{page}{1}
+
+\input{frontmatter/toc}
+
+\hypersetup{pageanchor=true}
+% --- Main content Sections---
+\newpage
+\pagenumbering{arabic}
+\setcounter{page}{1}
+
+\input{sections/introduction}
+\input{sections/theory}
+\input{sections/procedure}
+\input{sections/observation.tex}
+\input{sections/conclusion}
+  
+\end{document}

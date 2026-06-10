@@ -1,0 +1,200 @@
+\section*{THEORY}
+\addcontentsline{toc}{section}{THEORY}
+\subsection*{Network Device}
+\phantomsection
+\addcontentsline{toc}{subsection}{Network Device}
+Network devices are hardware components that facilitate communication and data transfer between devices in a network. Common network devices include:   
+\begin{enumerate}[label=\textbf{\Roman*.}, itemsep=4pt, parsep=9pt, leftmargin=*]
+    \item \textbf{Network Interface Card (NIC)}
+
+A hardware component that allows a computer to connect to a network.
+    \item \textbf{Hub}  
+
+A simple networking device that broadcasts incoming data to all ports.
+    \item \textbf{Switch}
+
+An intelligent networking device that forwards data only to the intended destination.
+    \item \textbf{Router}
+
+A device that interconnects multiple networks and forwards packets based on IP addresses.
+    \item \textbf{Wireless Access Point}
+
+Provides wireless connectivity to network devices.
+\end{enumerate}
+
+\subsection*{Ethernet and LAN}
+\phantomsection
+\addcontentsline{toc}{subsection}{Ethernet and LAN}
+Ethernet is the most widely used LAN technology, standardized under IEEE 802.3. It defines operations at the Physical Layer and Data Link Layer of the OSI model. Ethernet supports speeds from 10 Mbps to 100 Gbps.
+
+A Local Area Network (LAN) connects devices within a limited geographical area such as an office, school, campus, or laboratory. LANs facilitate file sharing, printer sharing, internet access, and centralized administration.
+
+\begin{table}[htbp]
+\centering
+% Set a title above the table to match the image format
+\vspace{1em}
+{\textbf{Common Ethernet}}
+\vspace{0.8em}
+
+\renewcommand{\arraystretch}{1.4}
+\setlength{\tabcolsep}{15pt}
+
+\begin{tabular}{|c|c|c|c|}
+\hline
+\textbf{Standard} & \textbf{Speed} & \textbf{Cable Type} & \textbf{Maximum Distance} \\ \hline
+10BASE-T & 10 Mbps & UTP & 100 m \\ \hline
+100BASE-TX & 100 Mbps & UTP & 100 m \\ \hline
+1000BASE-T & 1 Gbps & UTP & 100 m \\ \hline
+1000BASE-LX & 1 Gbps & Fiber & 5 km \\ \hline
+10GBASE-T & 10 Gbps & UTP & 100 m \\ \hline
+\end{tabular}
+\end{table}
+
+
+
+\subsection*{Networking Media}
+\phantomsection
+\addcontentsline{toc}{subsection}{Networking Media}
+
+% ---------------- UTP ----------------
+\subsubsection*{I. UTP Cable}
+\phantomsection
+\addcontentsline{toc}{subsubsection}{UTP Cable}
+
+UTP (Unshielded Twisted Pair) cables use copper conductors to transmit electrical signals. One of the main advantages of UTP cables is that it’s inexpensive and easy to install. However, a disadvantage is that you can only use it up to 100 meters.
+
+A standard UTP cable consists of four twisted pairs of copper wires. Each pair is color-coded for identification. The twisting of the wire pairs helps reduce electromagnetic interference (EMI) and crosstalk between adjacent pairs.
+
+The four twisted pairs in a standard UTP cable are:
+
+\begin{itemize}[itemsep=2pt]
+    \item Blue / White-Blue
+    \item Orange / White-Orange
+    \item Green / White-Green
+    \item Brown / White-Brown
+\end{itemize}
+
+\begin{figure}[h] \centering \includegraphics[width=0.6\textwidth]{images/utp_cable.png} \caption{UTP Cable} \label{fig:utp} \end{figure}
+% ---------------- Fiber ----------------
+\subsubsection*{II. Optical Fiber Cable}
+\phantomsection
+\addcontentsline{toc}{subsubsection}{Optical Fiber Cable}
+
+Fiber optic cables are used to transmit data in the form of light signals instead of electrical signals. They are made of thin strands of glass or plastic called optical fibers.
+
+Fiber optic cables can carry data at very high speed and over long distances with very low signal loss. They are also not affected by electromagnetic interference (EMI), which makes them more reliable than copper cables.
+
+However, fiber optic cables are more expensive and more difficult to install compared to UTP cables.
+
+\begin{figure}[h] \centering \includegraphics[width=0.6\textwidth]{images/optical_cable.png} \caption{Optical Fiber Cable } \label{fig:optical} \end{figure}
+
+
+
+\subsection*{Wiring Standards: T568A and T568B}
+\phantomsection
+\addcontentsline{toc}{subsection}{Wiring Standards: T568A and T568B}
+T568A and T568B are two wiring standards for terminating Ethernet cables. The main difference between the two standards is the arrangement of the colored wires within the cable. It shown as below:
+
+\subsection*{Wiring Standards}
+\addcontentsline{toc}{subsection}{Wiring Standards}
+
+% ==================== T568A Standard Section ====================
+\noindent\textbf{T568A Standard}\\[0.6em]
+
+\begin{table}[H]
+\centering
+\begin{minipage}{0.48\textwidth}
+    \centering
+    \begin{tabular}{|c|l|}
+    \hline
+    \textbf{Pin} & \multicolumn{1}{c|}{\textbf{Color}} \\ \hline
+    1 & White-Green \\ \hline
+    2 & Green \\ \hline
+    3 & White-Orange \\ \hline
+    4 & Blue \\ \hline
+    5 & White-Blue \\ \hline
+    6 & Orange \\ \hline
+    7 & White-Brown \\ \hline
+    8 & Brown \\ \hline
+    \end{tabular}
+\end{minipage}
+\hfill
+\begin{minipage}{0.48\textwidth}
+    \centering
+    \includegraphics[width=0.65\textwidth]{images/T568A.png}
+    \captionof{figure}{T568A Pin Configuration}
+\end{minipage}
+\end{table}
+
+T568A was designed to be more compatible with older telephone wiring systems used in buildings. It follows the older USOC (Universal Service Order Code) telephone pair arrangement.
+
+\newpage
+\noindent\textbf{T568B Standard}\\[0.6em]
+
+\begin{table}[H]
+\centering
+\begin{minipage}{0.48\textwidth}
+    \centering
+    \begin{tabular}{|c|l|}
+    \hline
+    \textbf{Pin} & \multicolumn{1}{c|}{\textbf{Color}} \\ \hline
+    1 & White-Orange \\ \hline
+    2 & Orange \\ \hline
+    3 & White-Green \\ \hline
+    4 & Blue \\ \hline
+    5 & White-Blue \\ \hline
+    6 & Green \\ \hline
+    7 & White-Brown \\ \hline
+    8 & Brown \\ \hline
+    \end{tabular}
+\end{minipage}
+\hfill
+\begin{minipage}{0.48\textwidth}
+    \centering
+    \includegraphics[width=0.65\textwidth]{images/T568B.png}
+    \captionof{figure}{T568B Pin Configuration}
+\end{minipage}
+\end{table}
+
+T568B evolved from older AT\&T wiring practices. It became popular in commercial networking environments.
+
+\subsection*{Cable Types}
+\addcontentsline{toc}{subsection}{Cable Types}
+\begin{enumerate}[label=\textbf{\Roman*.}, itemsep=6pt, leftmargin=*]
+\item \textbf{Straight-Through Cable}
+
+A straight-through cable uses the same standard at both ends. For Example:
+\begin{itemize}
+  \item $T568A \leftrightarrow T568A$
+  \item $T568B \leftrightarrow T568B$
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{images/Straight_Through.png}
+    \caption{Straight Through Receive-Transmit Diagram }
+    \label{fig:Straight_Through}
+\end{figure}
+
+It is generally used for PC , Router, Printer to Switch.
+
+\newpage
+\item \textbf{Crossover Cable}
+
+A crossover cable uses different standards at each end. For Example:
+\begin{itemize}
+\item $T568A \leftrightarrow T568B$
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{images/CrossOver.png}
+    \caption{Crossover Receive-Transmit Diagram}
+    \label{fig:Crossover}
+\end{figure}
+
+It is used for PC to PC, Switch to Switch, Router to Router transmission.
+\end{enumerate}
+
+
+

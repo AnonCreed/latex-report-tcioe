@@ -1,59 +1,45 @@
 \newpage
-\section*{PROCEDURE}
-\addcontentsline{toc}{section}{PROCEDURE}
+\section*{OBSERVATIONS}
+\addcontentsline{toc}{section}{OBSERVATIONS}
 
-\begin{enumerate}[label=\textbf{\alph*)}, itemsep=3pt, leftmargin=*]
-
-\item \textbf{Identification of Networking Devices and Tools}
+The following observations were made during the lab:
 
 \begin{itemize}
-    \item Observe all networking devices.
-    \item Identify switch ports and router interfaces.
-    \item Examine RJ45 connectors.
-    \item Observe the structure of UTP cable.
-    \item Identify networking tools.
-    \item Record the purpose of each component.
+    \item \textbf{Initial Connectivity Test:} Before any VLAN configuration, H1 pinged H2 successfully. This confirmed that both hosts were in the same broadcast domain.
+    
+    \item \textbf{Displaying Default VLAN Configuration:} The show vlan command showed that all ports, including Fa0/1 and Fa0/2, were assigned to VLAN 1 by default.
+    \item \textbf{Creating VLAN 50:} The vlan 50 and name Computers commands created a new VLAN named "Computers" on SW1.
+    
+    \item \textbf{Verifying VLAN Creation:} The show vlan command confirmed that VLAN 50 was created and active, but no ports were assigned to it yet.
+    
+    \item \textbf{Assigning Ports to VLAN 50:} The switchport mode access and switchport access vlan 50 commands assigned Fa0/1 and Fa0/2 to VLAN 50.
+    
+    \item \textbf{Verifying Port Assignment:} The show interfaces fa0/1 switchport and show interfaces fa0/2 switchport commands confirmed that both ports were in Access Mode VLAN 50.
+    
 \end{itemize}
+\begin{table}[h]
+\centering
+\renewcommand{\arraystretch}{1.1}
+\begin{tabular}{|p{4cm}|p{4cm}|p{4cm}|p{4cm}|}
+\hline
+\textbf{Interface} & \textbf{Assigned VLAN} & \textbf{Mode} & \textbf{Connected Device} \\ \hline
+Fa0/1 & VLAN 50 & Access & Host H1 \\ \hline
+Fa0/2 & VLAN 50 & Access & Host H2 \\ \hline
+\end{tabular}
+\caption{Interface and VLAN Mapping}
+\label{tab:interface_vlan}
+\end{table}
 
+\subsubsection*{Connectivity Verification}
 
-\item \textbf{Construction of Crossover Cable}
-
-\begin{itemize}
-    \item Cut the UTP cable to the required length.
-    \item Strip approximately 2 cm of insulation.
-    \item Prepare one end using T568B standard.
-    \item Prepare the other end using T568A standard.
-    \item Insert wires carefully into RJ45 connectors.
-    \item Verify wire arrangement on both ends.
-    \item Crimp both connectors.
-    \item Test the cable using LAN tester.
-\end{itemize}
-
-\item \textbf{Peer-to-Peer LAN Setup}
-
-\begin{itemize}
-    \item Connect two PCs using Ethernet cable.
-    \item Configure IP addresses manually.
-    \item Assign IP address 192.168.1.5 with subnet mask 255.255.255.0 to PC1.
-    \item Assign IP address 192.168.1.8 with subnet mask 255.255.255.0 to PC2.
-    \item Open Command Prompt.
-    \item Use ping command to test connectivity.
-\end{itemize}
-\newpage
-\item \textbf{IP Addressing and Connectivity Testing}
-
-\begin{itemize}
-    \item Open network settings on each PC.
-    \item Configure static IPv4 addresses manually.
-    \item Set subnet mask as 255.255.255.0 for each device.
-    \item Open Command Prompt and verify settings using:
-    \begin{itemize}
-        \item \texttt{ipconfig}
-    \end{itemize}
-    \item Test connectivity between devices using:
-    \begin{itemize}
-        \item \texttt{ping 192.168.1.8}
-    \end{itemize}
-\end{itemize}
-
-\end{enumerate}
+\begin{table}[h]
+\centering
+\renewcommand{\arraystretch}{1.1}
+\begin{tabular}{|p{5cm}|p{5cm}|p{4cm}|}
+\hline
+\textbf{Source} & \textbf{Destination} & \textbf{Ping Status} \\ \hline
+H1 (192.168.1.1) & H2 (192.168.1.2) & Success \\ \hline
+\end{tabular}
+\caption{Connectivity Verification Results}
+\label{tab:connectivity}
+\end{table}

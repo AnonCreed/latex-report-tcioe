@@ -1,68 +1,130 @@
 \newpage
-\section*{OBSERVATIONS}
-\addcontentsline{toc}{section}{OBSERVATIONS}
+\section{ACTIVITIES PERFORMED}
 
 % ---------------- Device Identification ----------------
-\textbf{1) Device Identification}
+\subsection{Network Topology}
 
-\begin{table}[h]
-\centering
-\renewcommand{\arraystretch}{1.1}
-\begin{tabular}{|p{3cm}|p{10cm}|}
-\hline
-\textbf{Device} & \textbf{Function} \\ \hline
-Switch & Connects several devices within a LAN and sends data to the correct device. \\ \hline
-Router & Connects different networks together and forwards data packets between them. \\ \hline
-LAN Tester & Used to test whether LAN cables are properly connected and functioning. \\ \hline
-Crimping Tool & Used to fix RJ45 connectors onto Ethernet cables by crimping the wires. \\ \hline
-\end{tabular}
-\end{table}
+The lab uses a simple topology with one switch and two hosts to demonstrate how VLAN assignment affects Layer 2 connectivity:
 
-% ---------------- Wiring Sequence ----------------
-\textbf{2) Wiring Sequence}
+\begin{itemize}
+    \item Host H1 — IP: 192.168.1.1/24, connected to SW1 on port Fa0/1
+    \item Host H2 — IP: 192.168.1.2/24, connected to SW1 on port Fa0/2
+    \item Switch SW1 — Cisco Catalyst switch
+\end{itemize}
 
-\begin{table}[h]
-\centering
-\renewcommand{\arraystretch}{1.1}
-\begin{tabular}{|c|p{3cm}|p{3cm}|}
-\hline
-\textbf{Pin} & \textbf{End A} & \textbf{End B} \\ \hline
-1 & White-Green & White-Orange \\ \hline
-2 & Green & Orange \\ \hline
-3 & White-Orange & White-Green \\ \hline
-4 & Blue & Blue \\ \hline
-5 & White-Blue & White-Blue \\ \hline
-6 & Orange & Green \\ \hline
-7 & White-Brown & White-Brown \\ \hline
-8 & Brown & Brown \\ \hline
-\end{tabular}
-\end{table}
+\subsection{Initial Connectivity Test (Before VLAN Configuration)}
 
-% ---------------- Peer to Peer ----------------
-\textbf{3) Peer to Peer LAN Setup}
+Before configuring VLANs, a connectivity test was performed to check if H1 and H2 could communicate.
 
-\begin{table}[h]
-\centering
-\renewcommand{\arraystretch}{1.1}
-\begin{tabular}{|p{5cm}|p{6cm}|}
-\hline
-\textbf{Parameter} & \textbf{Result} \\ \hline
-Ping Response & Yes \\ \hline
-Packet Loss & 0\% \\ \hline
-Average Delay & 44 ms \\ \hline
-\end{tabular}
-\end{table}
+From H1, a ping was sent to H2:
+
+\begin{verbatim}
+C:\>ping 192.168.1.2
+\end{verbatim}
+
+\textbf{Result:} The ping was successful — all four replies were received with 0\% packet loss.
+
+At this point, both hosts are in VLAN 1. Since they are in the same VLAN and same IP subnet, the switch forwards frames between them without any restriction. This confirms that both hosts can reach each other before VLAN changes are made.
+
+\subsection{Displaying Default VLAN Configuration}
+
+To check the initial VLAN configuration on SW1, the following command was used:
+
+\begin{verbatim}
+SW1# show vlan
+\end{verbatim}
+
+The output shows that VLAN 1 is the only active user VLAN, and all ports — including Fa0/1 and Fa0/2 are assigned to it.
+
 \newpage
-% ---------------- IP Addressing ----------------
-\textbf{4) IP Addressing and Connectivity Testing}
+\subsection{Creating VLAN 50}
 
-\begin{table}[h]
-\centering
-\renewcommand{\arraystretch}{1.1}
-\begin{tabular}{|p{3cm}|p{4cm}|p{5cm}|}
-\hline
-\textbf{Device} & \textbf{IP Address} & \textbf{Connectivity Status} \\ \hline
-PC1 & 192.168.1.5 & Success \\ \hline
-PC2 & 192.168.1.8 & Success \\ \hline
-\end{tabular}
-\end{table}
+A new VLAN was created using the following commands:
+
+\begin{verbatim}
+SW1# configure terminal
+SW1(config)# vlan 50
+SW1(config-vlan)# name Computers
+SW1(config-vlan)# exit
+\end{verbatim}
+
+Explanation of each command:
+
+\begin{itemize}
+    \item \textbf{configure terminal} — Enters global configuration mode.
+    \item \textbf{vlan 50} — Creates VLAN 50 and enters VLAN configuration mode.
+    \item \textbf{name Computers} — Assigns the name "Computers" to VLAN 50.
+    \item \textbf{exit} — Exits VLAN configuration mode.
+\end{itemize}
+
+
+
+\subsection{Verifying VLAN Creation}
+
+After creating VLAN 50, the show vlan command was used again:
+
+\begin{verbatim}
+SW1# show vlan
+\end{verbatim}
+
+
+
+
+\subsection{Assigning Ports to VLAN 50}
+
+The two ports connected to H1 and H2 were assigned to VLAN 50 using these commands:
+
+Assigning Fa0/1 (connected to H1):
+
+\begin{verbatim}
+SW1(config)# interface fa0/1
+SW1(config-if)# switchport mode access
+SW1(config-if)# switchport access vlan 50
+\end{verbatim}
+
+Assigning Fa0/2 (connected to H2):
+
+\begin{verbatim}
+SW1(config)# interface fa0/2
+SW1(config-if)# switchport mode access
+SW1(config-if)# switchport access vlan 50
+\end{verbatim}
+
+Explanation of each command:
+
+\begin{itemize}
+    \item \textbf{interface fa0/x} — Selects the interface and enters interface configuration mode.
+    \item \textbf{switchport mode access} — Configures the port as an access port.
+    \item \textbf{switchport access vlan 50} — Assigns the port to VLAN 50.
+\end{itemize}
+
+
+
+\subsection{Verifying Port VLAN Assignment}
+
+To confirm the port assignments, the following commands were used:
+
+\begin{verbatim}
+SW1# show interfaces fa0/1 switchport
+SW1# show interfaces fa0/2 switchport
+\end{verbatim}
+
+Key parameters observed:
+
+\begin{itemize}
+    \item \textbf{Administrative Mode: static access} — Port is set to access mode.
+    \item \textbf{Operational Mode: static access} — Port is operating as an access port.
+    \item \textbf{Access Mode VLAN: 50} — Port is assigned to VLAN 50.
+\end{itemize}
+
+
+\subsection{Testing Connectivity After VLAN Configuration}
+
+After assigning both Fa0/1 and Fa0/2 to VLAN 50, a ping test was performed from H1 to H2:
+
+\begin{verbatim}
+C:\H1> ping 192.168.1.2
+\end{verbatim}
+
+\textbf{Result:} The ping was successful four replies were received with 0\% packet loss. 
+

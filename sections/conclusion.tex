@@ -1,13 +1,13 @@
 \newpage
 \section*{DISCUSSION}
 \addcontentsline{toc}{section}{DISCUSSION}
-In this lab, the basics of LAN setup and network wiring were studied. Ethernet, LAN, UTP cables, RJ45 connectors, and wiring standards were learned. Acrossover cable was made using T568A on one end and T568B on the other. Both cables were tested using a LAN tester and worked fine.
-A peer-to-peer network was then set up by connecting two computers using an Ethernet cable. IP addresses 192.168.1.5 and 192.168.1.8 with subnet mask 255.255.255.0 were assigned manually. The ping command was used to check connectivity. The results showed successful obtained.
 
-Networking devices like switches and routers, and tools like crimping tools and LAN testers were also observed.
+This lab provided practical experience with VLAN configuration on a Cisco switch. The activity began by examining the default switch configuration, where all ports belong to VLAN 1. This was confirmed using the show vlan command, which showed all interfaces, including Fa0/1 and Fa0/2, assigned to the default VLAN. A ping test between H1 and H2 was successful, confirming that both hosts were in the same broadcast domain and could communicate freely.
+
+After creating VLAN 50 and naming it "Computers," the show vlan command showed the new VLAN as active but with no ports assigned. The ports Fa0/1 and Fa0/2 were then configured as access ports and assigned to VLAN 50 using the switchport mode access and switchport access vlan 50 commands. The show interfaces switchport command confirmed that both ports were successfully moved to VLAN 50. A final ping test showed that H1 and H2 could still communicate, as both were now in VLAN 50. This demonstrated that VLANs do not break connectivity between devices in the same VLAN — they simply move them to a different broadcast domain. The lab also highlighted the importance of verification commands like show vlan and show interfaces switchport for confirming VLAN configurations and troubleshooting network issues.
 
 
 \section*{CONCLUSION}
 \addcontentsline{toc}{section}{CONCLUSION}
-This lab helped in understanding how a LAN works and how devices are connected using Ethernet cables. A straight-through cable and a crossover cable were successfully made. A small peer-to-peer network was set up, IP addresses were assigned, and connectivity was tested.
-The results showed that proper cable wiring and correct IP configuration are important for a working network. The connection between devices was successful, proving the LAN setup was done correctly.
+
+This lab successfully demonstrated the concept of VLANs and their configuration on a Cisco switch. A new VLAN (VLAN 50) was created and named "Computers," and two access ports were assigned to it. Verification commands confirmed that the VLAN was created and ports were correctly assigned. Connectivity tests before and after VLAN configuration confirmed that devices in the same VLAN can communicate, while devices in different VLANs would require Layer 3 routing. Overall, the lab helped in understanding how VLANs segment broadcast domains, improve network performance, and provide logical grouping of devices.

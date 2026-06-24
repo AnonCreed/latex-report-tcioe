@@ -1,200 +1,70 @@
-\section*{THEORY}
-\addcontentsline{toc}{section}{THEORY}
-\subsection*{Network Device}
-\phantomsection
-\addcontentsline{toc}{subsection}{Network Device}
-Network devices are hardware components that facilitate communication and data transfer between devices in a network. Common network devices include:   
-\begin{enumerate}[label=\textbf{\Roman*.}, itemsep=4pt, parsep=9pt, leftmargin=*]
-    \item \textbf{Network Interface Card (NIC)}
+\section{THEORY}
 
-A hardware component that allows a computer to connect to a network.
-    \item \textbf{Hub}  
+\subsection{Introduction to VLANs}
 
-A simple networking device that broadcasts incoming data to all ports.
-    \item \textbf{Switch}
+A Virtual Local Area Network is a way to divide a single physical switch into multiple smaller, separate networks. Devices in the same VLAN can communicate with each other, but devices in different VLANs cannot communicate directly.
 
-An intelligent networking device that forwards data only to the intended destination.
-    \item \textbf{Router}
+Unlike traditional networks where devices are grouped by physical location, VLANs group devices logically — by department, function, or security needs. For example, all Engineering department users can be in the same VLAN even if they are on different floors of a building.
 
-A device that interconnects multiple networks and forwards packets based on IP addresses.
-    \item \textbf{Wireless Access Point}
+A VLAN creates a logical network that is independent of the physical cabling. This means a network administrator can change the network structure without moving any cables. A VLAN is often described as a "switch inside a switch" because one physical switch can be divided into several isolated virtual switches, each acting as its own broadcast domain.
+\subsection{Broadcast Domains}
 
-Provides wireless connectivity to network devices.
-\end{enumerate}
+A broadcast domain is the area of a network where a broadcast frame can travel before it is stopped by a Layer 3 device like a router.
 
-\subsection*{Ethernet and LAN}
-\phantomsection
-\addcontentsline{toc}{subsection}{Ethernet and LAN}
-Ethernet is the most widely used LAN technology, standardized under IEEE 802.3. It defines operations at the Physical Layer and Data Link Layer of the OSI model. Ethernet supports speeds from 10 Mbps to 100 Gbps.
-
-A Local Area Network (LAN) connects devices within a limited geographical area such as an office, school, campus, or laboratory. LANs facilitate file sharing, printer sharing, internet access, and centralized administration.
-
-\begin{table}[htbp]
-\centering
-% Set a title above the table to match the image format
-\vspace{1em}
-{\textbf{Common Ethernet}}
-\vspace{0.8em}
-
-\renewcommand{\arraystretch}{1.4}
-\setlength{\tabcolsep}{15pt}
-
-\begin{tabular}{|c|c|c|c|}
-\hline
-\textbf{Standard} & \textbf{Speed} & \textbf{Cable Type} & \textbf{Maximum Distance} \\ \hline
-10BASE-T & 10 Mbps & UTP & 100 m \\ \hline
-100BASE-TX & 100 Mbps & UTP & 100 m \\ \hline
-1000BASE-T & 1 Gbps & UTP & 100 m \\ \hline
-1000BASE-LX & 1 Gbps & Fiber & 5 km \\ \hline
-10GBASE-T & 10 Gbps & UTP & 100 m \\ \hline
-\end{tabular}
-\end{table}
-
-
-
-\subsection*{Networking Media}
-\phantomsection
-\addcontentsline{toc}{subsection}{Networking Media}
-
-% ---------------- UTP ----------------
-\subsubsection*{I. UTP Cable}
-\phantomsection
-\addcontentsline{toc}{subsubsection}{UTP Cable}
-
-UTP (Unshielded Twisted Pair) cables use copper conductors to transmit electrical signals. One of the main advantages of UTP cables is that it’s inexpensive and easy to install. However, a disadvantage is that you can only use it up to 100 meters.
-
-A standard UTP cable consists of four twisted pairs of copper wires. Each pair is color-coded for identification. The twisting of the wire pairs helps reduce electromagnetic interference (EMI) and crosstalk between adjacent pairs.
-
-The four twisted pairs in a standard UTP cable are:
-
-\begin{itemize}[itemsep=2pt]
-    \item Blue / White-Blue
-    \item Orange / White-Orange
-    \item Green / White-Green
-    \item Brown / White-Brown
-\end{itemize}
-
-\begin{figure}[h] \centering \includegraphics[width=0.6\textwidth]{images/utp_cable.png} \caption{UTP Cable} \label{fig:utp} \end{figure}
-% ---------------- Fiber ----------------
-\subsubsection*{II. Optical Fiber Cable}
-\phantomsection
-\addcontentsline{toc}{subsubsection}{Optical Fiber Cable}
-
-Fiber optic cables are used to transmit data in the form of light signals instead of electrical signals. They are made of thin strands of glass or plastic called optical fibers.
-
-Fiber optic cables can carry data at very high speed and over long distances with very low signal loss. They are also not affected by electromagnetic interference (EMI), which makes them more reliable than copper cables.
-
-However, fiber optic cables are more expensive and more difficult to install compared to UTP cables.
-
-\begin{figure}[h] \centering \includegraphics[width=0.6\textwidth]{images/optical_cable.png} \caption{Optical Fiber Cable } \label{fig:optical} \end{figure}
-
-
-
-\subsection*{Wiring Standards: T568A and T568B}
-\phantomsection
-\addcontentsline{toc}{subsection}{Wiring Standards: T568A and T568B}
-T568A and T568B are two wiring standards for terminating Ethernet cables. The main difference between the two standards is the arrangement of the colored wires within the cable. It shown as below:
-
-\subsection*{Wiring Standards}
-\addcontentsline{toc}{subsection}{Wiring Standards}
-
-% ==================== T568A Standard Section ====================
-\noindent\textbf{T568A Standard}\\[0.6em]
-
-\begin{table}[H]
-\centering
-\begin{minipage}{0.48\textwidth}
-    \centering
-    \begin{tabular}{|c|l|}
-    \hline
-    \textbf{Pin} & \multicolumn{1}{c|}{\textbf{Color}} \\ \hline
-    1 & White-Green \\ \hline
-    2 & Green \\ \hline
-    3 & White-Orange \\ \hline
-    4 & Blue \\ \hline
-    5 & White-Blue \\ \hline
-    6 & Orange \\ \hline
-    7 & White-Brown \\ \hline
-    8 & Brown \\ \hline
-    \end{tabular}
-\end{minipage}
-\hfill
-\begin{minipage}{0.48\textwidth}
-    \centering
-    \includegraphics[width=0.65\textwidth]{images/T568A.png}
-    \captionof{figure}{T568A Pin Configuration}
-\end{minipage}
-\end{table}
-
-T568A was designed to be more compatible with older telephone wiring systems used in buildings. It follows the older USOC (Universal Service Order Code) telephone pair arrangement.
-
-\newpage
-\noindent\textbf{T568B Standard}\\[0.6em]
-
-\begin{table}[H]
-\centering
-\begin{minipage}{0.48\textwidth}
-    \centering
-    \begin{tabular}{|c|l|}
-    \hline
-    \textbf{Pin} & \multicolumn{1}{c|}{\textbf{Color}} \\ \hline
-    1 & White-Orange \\ \hline
-    2 & Orange \\ \hline
-    3 & White-Green \\ \hline
-    4 & Blue \\ \hline
-    5 & White-Blue \\ \hline
-    6 & Green \\ \hline
-    7 & White-Brown \\ \hline
-    8 & Brown \\ \hline
-    \end{tabular}
-\end{minipage}
-\hfill
-\begin{minipage}{0.48\textwidth}
-    \centering
-    \includegraphics[width=0.65\textwidth]{images/T568B.png}
-    \captionof{figure}{T568B Pin Configuration}
-\end{minipage}
-\end{table}
-
-T568B evolved from older AT\&T wiring practices. It became popular in commercial networking environments.
-
-\subsection*{Cable Types}
-\addcontentsline{toc}{subsection}{Cable Types}
-\begin{enumerate}[label=\textbf{\Roman*.}, itemsep=6pt, leftmargin=*]
-\item \textbf{Straight-Through Cable}
-
-A straight-through cable uses the same standard at both ends. For Example:
 \begin{itemize}
-  \item $T568A \leftrightarrow T568A$
-  \item $T568B \leftrightarrow T568B$
+    \item \textbf{Switch Behavior}: Switches forward broadcast frames to all ports. This means that in a network without VLANs, the entire network is one large broadcast domain.
+    
+    \item \textbf{Router Behavior}: Routers do not forward Layer 2 broadcast frames. They act as the boundary where a broadcast domain ends.
 \end{itemize}
 
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=\textwidth]{images/Straight_Through.png}
-    \caption{Straight Through Receive-Transmit Diagram }
-    \label{fig:Straight_Through}
-\end{figure}
+VLANs divide a large physical network into smaller broadcast domains. When a device in one VLAN sends a broadcast frame, only devices in that same VLAN receive it — it does not go to ports in other VLANs
 
-It is generally used for PC , Router, Printer to Switch.
+\subsection{Problems with Traditional Legacy Switch Networks}
 
-\newpage
-\item \textbf{Crossover Cable}
+In a traditional flat Layer 2 network architecture, all connected devices belong to the same physical and logical network. This design introduces several critical weaknesses:
 
-A crossover cable uses different standards at each end. For Example:
 \begin{itemize}
-\item $T568A \leftrightarrow T568B$
+    \item \textbf{Unbounded Broadcast Storms}: When a host transmits a broadcast frame (such as an ARP request), Layer 2 switches are compelled to flood it out of every active port. In a large flat network, a single broadcast frame propagates to every device, consuming immense link bandwidth and CPU processing power on every host, potentially leading to network congestion or complete failure.
+    
+    \item \textbf{Single Points of Failure \& Isolation}: In a daisy-chained switch topology, the failure of a single central switch can isolate entire departments from the rest of the network, cutting off access to internal servers and the Internet. There is no redundancy or logical separation to contain the impact.
+    
+    \item \textbf{Severe Bandwidth Bottlenecks}: Multiple departments sharing a single upstream physical link creates a shared bottleneck. As network traffic from various groups competes for the same limited bandwidth, overall performance degrades significantly for all users.
+    
+    \item \textbf{Inadequate Security Frameworks}: Enforcing security purely through MAC address filtering (Port-Security) is inherently weak. MAC addresses can be trivially spoofed by malicious actors, meaning a compromised device can masquerade as a trusted one and gain unauthorized network access.
 \end{itemize}
 
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=\textwidth]{images/CrossOver.png}
-    \caption{Crossover Receive-Transmit Diagram}
-    \label{fig:Crossover}
-\end{figure}
+\subsection{Key Advantages of VLANs}
 
-It is used for PC to PC, Switch to Switch, Router to Router transmission.
-\end{enumerate}
+VLANs offer three main benefits:
+
+\begin{itemize}
+    \item \textbf{Smaller Broadcast Domains}: VLANs divide one large broadcast domain into many smaller ones. When a device in VLAN 10 sends a broadcast, only devices in VLAN 10 receive it. This reduces unnecessary network traffic and improves performance.
+    
+    \item \textbf{Traffic Isolation}: Devices in different VLANs cannot communicate with each other at Layer 2. This means even if two devices are connected to the same switch, they cannot exchange data if they are in different VLANs. To communicate across VLANs, a router or Layer 3 switch is required. This improves security.
+    
+    \item \textbf{Flexibility}: Devices do not need to be in the same physical location to be on the same network. For example, all Engineering department members can be on different floors or buildings but still belong to the same VLAN. This makes network management easier.
+\end{itemize}
+
+\subsection{Default VLAN Configuration}
+
+By default, Cisco switches assign all ports to VLAN 1, which is the Default VLAN. This means that without any configuration, all devices connected to the switch are in the same broadcast domain.
+
+VLAN information on a Cisco switch is not stored in the running-config or startup-config files. Instead, it is stored in a separate file called vlan.dat, which is saved in the switch's flash memory. Because of this, resetting the startup configuration does not remove VLANs the vlan.dat file must be deleted manually to fully reset VLAN configuration.
 
 
 
+\subsection{VLAN Configuration Concepts}
+
+Cisco IOS provides commands for creating and managing VLANs:
+
+\begin{itemize}
+    \item \textbf{Creating VLANs}: The vlan $<$vlan-id$>$ command creates a new VLAN and enters VLAN configuration mode. Valid VLAN IDs range from 1 to 4094.
+    
+    \item \textbf{Naming VLANs}: The name $<$vlan-name$>$ command assigns a name to the VLAN. This is optional but helpful for administration.
+    
+    \item \textbf{Access Ports vs. Trunk Ports}: An access port carries traffic for only one VLAN and is used to connect end devices like PCs and servers. A trunk port carries traffic for multiple VLANs and is typically used for switch-to-switch or switch-to-router links.
+    
+    \item \textbf{Setting Access Mode}: The switchport mode access command configures a port as an access port.
+    
+    \item \textbf{Assigning Ports to VLANs}: The switchport access vlan $<$vlan-id$>$ command assigns a port to a specific VLAN, moving it out of the default VLAN 1.
+\end{itemize}

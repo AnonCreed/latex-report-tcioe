@@ -43,3 +43,9 @@ You can easily add new sections or chapters to your lab report without breaking 
    Example: `sections/discussion.tex`
 
 2. Import this inside main.tex file.
+
+## Adding code in box format
+   You can add code in more formattable way using the following code
+   1. ```\subsubsection*{Code}
+      \lstinputlisting[style=mono]{codes/fsk.py}```
+Make sure to have code in codes section of the folder 
